@@ -1,10 +1,12 @@
-# template-web-library: agent guide
+# qr-code-web-library: agent guide
 
 The guide for any agent (or person) working in this repository. It is vendor-neutral: an agent product that looks for another file name gets a one-line file pointing here.
 
 ## What it is for
 
-The skeleton every Sharadox web library starts from: `sharadox library-create` copies it.
+QR codes for web applications: drawn as SVG, and read with the phone camera, with a typed code when the camera is refused.
+
+The drawing is one path of unit squares from one matrix (`createQrCodeMatrix` → `drawQrCodePath`): the React component, the SVG text and other libraries' drawings (a PDF's `Path`) all start there, never from a second encoder. The scanner never starts the camera without the person's press unless the browser already allows it, always lets it go (a read, Stop, leaving the page), and always offers the typed code.
 
 ## Layout
 
@@ -13,13 +15,14 @@ The skeleton every Sharadox web library starts from: `sharadox library-create` c
 - `.github/`: continuous integration and Dependabot, written by the tool's `workflow-sync` from `Sharadox/git-hub-action-library` (do not edit by hand)
 - `.husky/`: the pre-commit hook (lint-staged)
 - `.vscode/`: shared editor settings
+- `CHANGELOG.md`: what changed in each version, newest first (`sharadox bump`)
+- `LICENSE.md`: the license hub (the license, the copyright notice, which text binds, links to the texts)
 - `README.md`: purpose, installation, configuration, the full API or setup, examples
 - `SECURITY.md`: how to report a vulnerability
 - `eslint.config.mjs`, `prettier.config.mjs`, `tsconfig*.json`, `typedoc.json`: the shared configurations
+- `llms.txt`: this repository summarized for language models
 - `package.json`: scripts, dependencies (`@sharadox/*` by caret range once released) and, for packages, the published `files`
 - `vitest.config.ts`: unit tests, from `@sharadox/vitest-configuration-web-library` (100% coverage in libraries)
-- `LICENSE.md`: the license hub (the license, the copyright notice, which text binds, links to the texts)
-- `llms.txt`: this repository summarized for language models
 - `distribution/` (not committed): the build that is published
 
 ## Commands
@@ -38,12 +41,15 @@ The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/
 Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md) (`../sharadox-tool/AGENTS.md` in the workspace) first: its rules are never broken. The ones that matter most here:
 
 - **Test first:** write the test, see it fail for the right reason, then write the code.
-- **Branch flow:** work on `<feature>.development` (from `origin/development`, after `sharadox fetch template-web-library`), then `sharadox ship`, `check`, `merge` into `development`. Never push to `index` or `development`; work reaches `index` (production) only when the owner asks.
+- **Branch flow:** work on `<feature>.development` (from `origin/development`, after `sharadox fetch qr-code-web-library`), then `sharadox ship`, `check`, `merge` into `development`. Never push to `index` or `development`; work reaches `index` (production) only when the owner asks.
 - **Names:** American English, no abbreviations, kebab case with acronyms whole (`type-script`, `git-hub`); actions named by their verb, object then verb (`contact-send`, `worktree-create`), never a noun form (see Naming in the workspace guide); one thing per file; folders singular.
 - **Secrets:** never printed, never committed; the tool's `with-credentials` gives a command the credentials it needs. Nothing that costs money without the owner's yes.
 - **Redirects** are always temporary (307/302).
-- A template: the tool copies it into every new repository of its kind, so it stays generic (placeholders like `Template` and `template.sharadox.com` are replaced by the copying command). A change here reaches only repositories created afterwards; carry it to existing ones on purpose.
-- Keep it passing every check a real repository passes (100% coverage included).
+- Generic and unbranded: it solves one problem for any site. Sites configure it; they never need it edited for them. A need two projects share joins a library instead of being copied.
+- 100% coverage (statements, branches, functions, lines) is enforced; Vitest uses `test()`, not `it()`.
+- Every export has JSDoc with an example, and is in the README and `llms.txt`; every version has its `CHANGELOG.md` entry.
+- Component defaults sit in `:where()` so a passed `className` wins; never import global CSS.
+- Each `<feature>.development` push publishes a prerelease (`<version>-<feature>.<run>`, npm tag `<feature>`); sites see it on their own preview through `sharadox chain`. Releases happen only when the owner asks.
 - **License:** Sharadox Open Source License (Licença de Código Aberto Sharadox), version 0.3.0. `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. `package.json` says `"license": "SEE LICENSE IN LICENSE.md"`.
 
 ## Specialist agent
