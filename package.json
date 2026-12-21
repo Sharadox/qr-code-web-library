@@ -67,7 +67,7 @@
     "*.{json,md,yml,yaml,scss}": "prettier --write"
   },
   "dependencies": {
-    "@sharadox/interface-web-library": "0.4.0-development.40",
+    "@sharadox/interface-web-library": "0.4.0-workspace-path.24",
     "@sharadox/web-library": "^0.11.1",
     "jsqr": "^1.4.0",
     "qrcode": "1.5.4"
