@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/qr-code-web-library`, newest first.
 
+## 0.1.2
+
+Moves to interface-web-library 0.5.2-development.50 (Card and EditablePanel wrap their actions on narrow screens; FilterBar wraps), the one interface build every site shares.
+
 ## 0.1.1
 
 interface-web-library 0.5.0's and web-library 0.12.1's development builds, the ones account-web-library and the Luis Pires Decor sites use, so a site holds one copy of each.
