@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/qr-code-web-library",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "QR codes for web applications: drawn as SVG, and read with the phone camera, with a typed code when the camera is refused.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -67,7 +67,7 @@
     "*.{json,md,yml,yaml,scss}": "prettier --write"
   },
   "dependencies": {
-    "@sharadox/interface-web-library": "0.5.7-development.66",
+    "@sharadox/interface-web-library": "0.5.8-development.69",
     "@sharadox/web-library": "0.12.1-development.75",
     "jsqr": "^1.4.0",
     "qrcode": "1.5.4"
