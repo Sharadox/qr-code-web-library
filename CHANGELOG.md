@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/qr-code-web-library`, newest first.
 
+## 0.1.9
+
+Interface 0.5.10-development.75 (one copy across the sites).
+
 ## 0.1.8
 
 interface-web-library 0.5.9: notifications above dialogs.
