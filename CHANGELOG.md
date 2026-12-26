@@ -2,22 +2,56 @@
 
 What changed in each version of `@sharadox/qr-code-web-library`, newest first.
 
+## 0.1.12
+
+interface-web-library 0.5.13: on a phone a card's buttons share the row even when drawn wide.
+
+## 0.1.11
+
+interface-web-library 0.5.12: a card's actions on one row, open lists never painted over.
+
+## 0.1.10
+
+One copy of each library: interface 0.5.11-development.80.
+
+## 0.1.9
+
+Interface 0.5.10-development.75 (one copy across the sites).
+
+## 0.1.8
+
+interface-web-library 0.5.9: notifications above dialogs.
+
+## 0.1.7
+
+Built with interface-web-library 0.5.8-development.69.
+
+## 0.1.6
+
+Uses interface-web-library 0.5.7-development.66 (NumberField sends pasted and filled-in numbers at once; Select never wider than its box), so every library of the platform installs one copy of it.
+
+## 0.1.5
+
+Uses the newest development builds (web-library 0.12.1-development.75, interface-web-library 0.5.5-development.59 and the libraries below them), so the Luis Pires Decor sites install one copy of each.
+
+## 0.1.4
+
+Uses interface-web-library 0.5.4-development.56 (and money-web-library 0.1.4-development.17, file-web-library 0.1.7-development.25 where it uses them), so the platform installs one copy of each.
+
+## 0.1.3
+
+interface-web-library 0.5.3: one copy.
+
 ## 0.1.2
 
-License hub layout (LICENSE.md, texts in source/license), AGENTS.md, flat workspace paths, verb-named scripts and changelog entries for every version; no change to the code.
+Moves to interface-web-library 0.5.2-development.50 (Card and EditablePanel wrap their actions on narrow screens; FilterBar wraps), the one interface build every site shares.
 
 ## 0.1.1
 
-- Author contact is contact@sharadox.com (-) (#1)
-- Development branch flow through Sharadox/git-hub-action-library (#3)
-- On the shared configuration libraries, 100% coverage (#5)
-- American English; engines follows the Node.js LTS (#7)
-- Shared actions 0.1.6 (third-party actions pinned) (#9)
-- Security policy (#13)
-- Workflows from the shared source (#14)
-- Workflows from the shared source (#15)
-- Latest Sharadox libraries: web-library ^0.8.0 (#18)
+interface-web-library 0.5.0's and web-library 0.12.1's development builds, the ones account-web-library and the Luis Pires Decor sites use, so a site holds one copy of each.
 
 ## 0.1.0
 
-- Library skeleton 0.1.0
+- `QrCode` moved here from account-web-library, drawn from `createQrCodeMatrix` and `drawQrCodePath`, with an error correction choice.
+- `writeQrCodeSvg` for emails and files.
+- `QrCodeScanner` and `createQrCodeReader`: the phone camera with BarcodeDetector or jsQR, permission handling, and the typed code.

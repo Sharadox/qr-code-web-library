@@ -1,10 +1,19 @@
-# template-web-library
+# @sharadox/qr-code-web-library
 
-> The skeleton every Sharadox web library starts from: sharadox library-create copies it.
+> QR codes for web applications: drawn as SVG (React component, SVG text, a path for other drawings such as PDFs), and read with the phone camera (BarcodeDetector, jsQR fallback), with a typed code when the camera is refused.
 
 This file describes the repository itself, for language models and agents.
 
-- Repository: https://github.com/Sharadox/template-web-library (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
+- Repository: https://github.com/Sharadox/qr-code-web-library (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
 - Agents: AGENTS.md (purpose, layout, commands, rules, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
 - Commands: pnpm install, pnpm test:unit, pnpm build, pnpm lint, pnpm type-check, pnpm verify
 - License: Sharadox Open Source License (Licença de Código Aberto Sharadox) 0.3.0; LICENSE.md links the binding Portuguese text (source/license/portuguese.md) and the English translation (source/license/english.md)
+
+## API (import @sharadox/qr-code-web-library/<path>; types in <path>/type)
+
+- qr-code-matrix: createQrCodeMatrix(text, { errorCorrection?: "L"|"M"|"Q"|"H" = "M" }) → { size, modules: boolean[] row by row }
+- qr-code-path: drawQrCodePath(matrix, border = 4) → { size, path } (SVG path d of unit squares; use in <svg viewBox="0 0 size size"> or react-pdf <Path>)
+- qr-code-svg: writeQrCodeSvg(text, { label?, border?, size?, dark? = "#000000", light? = "#ffffff", errorCorrection? }) → "<svg …>"
+- qr-code: <QrCode value label errorCorrection? className? /> (role img, aria-label = label, max 220px)
+- qr-code-reader: createQrCodeReader() → { method: "barcode-detector" | "js-qr", read(video): Promise<string | undefined> }
+- qr-code-scanner: <QrCodeScanner words={{ start, stop, camera, aim, refused, unavailable, type, code, open }} onRead={(text) => …} /> ("use client"; auto-starts only when the camera permission is already granted; refused/unavailable show the typed code; stops the camera on read, Stop and unmount). Peers: react, next (interface-web-library buttons)
