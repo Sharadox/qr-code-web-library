@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/qr-code-web-library`, newest first.
 
+## 0.1.13
+
+Requires interface-web-library ^0.7.1 (was ^0.6.4), so applications on interface 0.7 install one copy of it. No API change: interface 0.7 only added EncryptionBadge.
+
 ## 0.1.12
 
 interface-web-library 0.5.13: on a phone a card's buttons share the row even when drawn wide.
