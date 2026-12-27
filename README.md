@@ -11,7 +11,7 @@ QR codes for web applications, both ways:
 pnpm add @sharadox/qr-code-web-library
 ```
 
-`QrCode` needs React 19; `QrCodeScanner` also needs Next.js 16 and `@sharadox/interface-web-library`'s buttons and fields (installed with it). The scanner needs a secure page (https or localhost): browsers give the camera to nothing else. Its words are passed in, in the page's language.
+`QrCode` needs React 19; `QrCodeScanner` also needs Next.js 16 and `@sharadox/interface-web-library`'s buttons and fields (0.7, installed with it, so applications share one copy). The scanner needs a secure page (https or localhost): browsers give the camera to nothing else. Its words are passed in, in the page's language.
 
 ## Examples
 
