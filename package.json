@@ -68,7 +68,7 @@
   },
   "dependencies": {
     "@sharadox/interface-web-library": "^0.7.1",
-    "@sharadox/web-library": "^0.12.1",
+    "@sharadox/web-library": "^0.14.0",
     "jsqr": "^1.4.0",
     "qrcode": "1.5.4"
   },

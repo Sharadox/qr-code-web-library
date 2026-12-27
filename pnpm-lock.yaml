@@ -12,8 +12,8 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1(next@16.5.3(@babel/core@7.29.13)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/web-library':
-        specifier: ^0.12.1
-        version: 0.12.1
+        specifier: ^0.14.0
+        version: 0.14.0
       jsqr:
         specifier: ^1.4.0
         version: 1.4.0
