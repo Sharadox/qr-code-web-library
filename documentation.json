@@ -1,0 +1,413 @@
+{
+  "name": "@sharadox/qr-code-web-library",
+  "description": "QR codes for web applications: drawn as SVG, and read with the phone camera, with a typed code when the camera is refused.",
+  "homepage": "https://sharadox.com/en/documentation/qr-code-web-library",
+  "install": "pnpm add @sharadox/qr-code-web-library",
+  "guide": "QR codes for web applications, both ways:\n\n- **Drawing:** `createQrCodeMatrix(text)` encodes, `drawQrCodePath(matrix)` draws the dark modules as one SVG path inside the quiet border, `<QrCode>` shows it in React, and `writeQrCodeSvg(text)` writes a standalone SVG for emails and files. Dark on a light square in every style, so phones always read it.\n- **Reading:** `<QrCodeScanner>` reads a code with the phone's back camera (the browser's `BarcodeDetector` where it knows QR codes, `jsQR` elsewhere), asks for the camera only when the person presses Start (or starts by itself when it is already allowed), says so when the camera is refused or missing, and always offers typing the code instead.\n\n## Examples\n\n```tsx\nimport { QrCode } from \"@sharadox/qr-code-web-library/qr-code\";\nimport { QrCodeScanner } from \"@sharadox/qr-code-web-library/qr-code-scanner\";\n\n<QrCode value=\"https://example.com/s/F-03\" label=\"QR Code\" />;\n\n<QrCodeScanner\n  words={{\n    start: \"Start Camera\",\n    stop: \"Stop Camera\",\n    camera: \"Camera\",\n    aim: \"Point the camera at the QR code.\",\n    refused: \"The camera isn't allowed: allow it in the browser's settings, or type the code.\",\n    unavailable: \"There's no camera here: type the code.\",\n    type: \"Type the Code\",\n    code: \"Code\",\n    open: \"Open\",\n  }}\n  onRead={(text) => router.push(`/scan/${encodeURIComponent(text)}`)}\n/>;\n```\n\n```ts\nimport { writeQrCodeSvg } from \"@sharadox/qr-code-web-library/qr-code-svg\";\n\nwriteQrCodeSvg(\"https://example.com/pay/123\", { label: \"Pay With Your Phone\", size: 160 }); // \"<svg …>…</svg>\"\n```",
+  "modules": [
+    {
+      "name": "qr-code",
+      "summary": "",
+      "exports": [
+        {
+          "name": "QrCode",
+          "kind": "component",
+          "import": "@sharadox/qr-code-web-library/qr-code",
+          "signatures": ["QrCode(properties: QrCodeProperties): Element"],
+          "summary": "A QR code drawn as one SVG path, dark modules on a light square with its quiet zone, so phones read it in any\nstyle; it scales to its container (220 px at most, which a passed `className` may change).",
+          "examples": ["<QrCode value={setup.uri} label=\"QR Code\" />"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeProperties",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code/type",
+          "signatures": ["interface QrCodeProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false,
+              "summary": "What it holds (an address, an `otpauth://` address).",
+              "default": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "summary": "What it is, read aloud (\"QR Code\").",
+              "default": ""
+            },
+            {
+              "name": "errorCorrection",
+              "type": "QrCodeErrorCorrection",
+              "optional": true,
+              "summary": "`M` by default.",
+              "default": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "qr-code-matrix",
+      "summary": "",
+      "exports": [
+        {
+          "name": "createQrCodeMatrix",
+          "kind": "function",
+          "import": "@sharadox/qr-code-web-library/qr-code-matrix",
+          "signatures": ["createQrCodeMatrix(text: string, properties?: QrCodeMatrixOptions): QrCodeMatrix"],
+          "summary": "Encodes text as a QR code's square of modules, the smallest version that holds it, for drawing anywhere (SVG, a\ncanvas, a PDF).",
+          "examples": ["const { size, modules } = createQrCodeMatrix(\"https://example.com/s/F-03\");"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeErrorCorrection",
+          "kind": "type",
+          "import": "@sharadox/qr-code-web-library/qr-code-matrix/type",
+          "signatures": ["type QrCodeErrorCorrection = \"L\" | \"M\" | \"Q\" | \"H\""],
+          "summary": "How much of a code can be damaged and still read: about 7% (`L`), 15% (`M`), 25% (`Q`) or 30% (`H`).",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeMatrixOptions",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-matrix/type",
+          "signatures": ["interface QrCodeMatrixOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "errorCorrection",
+              "type": "QrCodeErrorCorrection",
+              "optional": true,
+              "summary": "`M` by default.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeMatrix",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-matrix/type",
+          "signatures": ["interface QrCodeMatrix"],
+          "summary": "A QR code's modules, row by row: `modules[y * size + x]` is true where it is dark.",
+          "examples": [],
+          "members": [
+            {
+              "name": "size",
+              "type": "number",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "modules",
+              "type": "readonly boolean[]",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "qr-code-path",
+      "summary": "",
+      "exports": [
+        {
+          "name": "drawQrCodePath",
+          "kind": "function",
+          "import": "@sharadox/qr-code-web-library/qr-code-path",
+          "signatures": ["drawQrCodePath(properties: QrCodeMatrix, border?: number): QrCodeDrawing"],
+          "summary": "Draws a QR code's dark modules as one SVG path of unit squares, inside a quiet border (4 modules by default, as the\nstandard asks), for an `<svg viewBox=\"0 0 size size\">` or a PDF's `<Path>`.",
+          "examples": ["const { size, path } = drawQrCodePath(createQrCodeMatrix(\"https://example.com\"));"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeDrawing",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-path/type",
+          "signatures": ["interface QrCodeDrawing"],
+          "summary": "A QR code as one SVG path in a square of `size` units, quiet border included.",
+          "examples": [],
+          "members": [
+            {
+              "name": "size",
+              "type": "number",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "optional": false,
+              "summary": "The dark modules, each a unit square: an SVG path's `d`.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "qr-code-reader",
+      "summary": "",
+      "exports": [
+        {
+          "name": "createQrCodeReader",
+          "kind": "function",
+          "import": "@sharadox/qr-code-web-library/qr-code-reader",
+          "signatures": ["createQrCodeReader(): Promise<QrCodeReader>"],
+          "summary": "A QR code reader for video frames: the browser's own `BarcodeDetector` where it knows QR codes (Chrome on Android,\nSafari), else `jsQR` on the frame's pixels (Firefox, desktops), so every phone camera works.",
+          "examples": ["const reader = await createQrCodeReader();\nconst text = await reader.read(video);"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeReader",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-reader/type",
+          "signatures": ["interface QrCodeReader"],
+          "summary": "Reads QR codes from a playing video, one frame at a time.",
+          "examples": [],
+          "members": [
+            {
+              "name": "method",
+              "type": "\"barcode-detector\" | \"js-qr\"",
+              "optional": false,
+              "summary": "The browser's `BarcodeDetector`, or `jsQR` on the frame's pixels where there is none.",
+              "default": ""
+            },
+            {
+              "name": "read",
+              "type": "(video: HTMLVideoElement) => Promise<string | undefined>",
+              "optional": false,
+              "summary": "The text of a QR code in the video's current frame, if any.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "qr-code-scanner",
+      "summary": "",
+      "exports": [
+        {
+          "name": "QrCodeScanner",
+          "kind": "component",
+          "import": "@sharadox/qr-code-web-library/qr-code-scanner",
+          "signatures": ["QrCodeScanner(properties: QrCodeScannerProperties): Element"],
+          "summary": "Reads a QR code with the phone's back camera: it starts by itself when the camera is already allowed, else on a\npress, so the browser asks at a moment the person expects. When the camera is refused or missing it says so and\noffers the typed code, which is always one press away. The camera stops as soon as a code is read, on Stop, and when\nthe scanner leaves the page.",
+          "examples": ["<QrCodeScanner words={words.scanner} onRead={(text) => router.push(scanPath(text))} />"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeScannerWords",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-scanner/type",
+          "signatures": ["interface QrCodeScannerWords"],
+          "summary": "Every word the scanner shows, in the page's language.",
+          "examples": [],
+          "members": [
+            {
+              "name": "start",
+              "type": "string",
+              "optional": false,
+              "summary": "The button that turns the camera on (\"Start Camera\").",
+              "default": ""
+            },
+            {
+              "name": "stop",
+              "type": "string",
+              "optional": false,
+              "summary": "The button that turns it off (\"Stop Camera\").",
+              "default": ""
+            },
+            {
+              "name": "camera",
+              "type": "string",
+              "optional": false,
+              "summary": "The video's name for screen readers (\"Camera\").",
+              "default": ""
+            },
+            {
+              "name": "aim",
+              "type": "string",
+              "optional": false,
+              "summary": "Under the video while it looks (\"Point the camera at the QR code.\").",
+              "default": ""
+            },
+            {
+              "name": "refused",
+              "type": "string",
+              "optional": false,
+              "summary": "When the camera isn't allowed (\"The camera isn't allowed: allow it in the browser's settings, or type the code.\").",
+              "default": ""
+            },
+            {
+              "name": "unavailable",
+              "type": "string",
+              "optional": false,
+              "summary": "When there is no camera (\"There's no camera here: type the code.\").",
+              "default": ""
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "optional": false,
+              "summary": "The button that opens the typed code (\"Type the Code\").",
+              "default": ""
+            },
+            {
+              "name": "code",
+              "type": "string",
+              "optional": false,
+              "summary": "The typed code's label (\"Code\").",
+              "default": ""
+            },
+            {
+              "name": "open",
+              "type": "string",
+              "optional": false,
+              "summary": "The typed code's button (\"Open\").",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeScannerProperties",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-scanner/type",
+          "signatures": ["interface QrCodeScannerProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "onRead",
+              "type": "(text: string) => void",
+              "optional": false,
+              "summary": "The text of the first code read, or typed; the camera is off by then.",
+              "default": ""
+            },
+            {
+              "name": "words",
+              "type": "QrCodeScannerWords",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeScannerState",
+          "kind": "type",
+          "import": "@sharadox/qr-code-web-library/qr-code-scanner/type",
+          "signatures": [
+            "type QrCodeScannerState = \"idle\" | \"starting\" | \"scanning\" | \"refused\" | \"unavailable\""
+          ],
+          "summary": "Where the scanner is: waiting for a press, starting the camera, looking, or unable to (refused, no camera).",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "qr-code-svg",
+      "summary": "",
+      "exports": [
+        {
+          "name": "writeQrCodeSvg",
+          "kind": "function",
+          "import": "@sharadox/qr-code-web-library/qr-code-svg",
+          "signatures": ["writeQrCodeSvg(text: string, properties?: QrCodeSvgOptions): string"],
+          "summary": "A QR code as a standalone SVG document: a light square and the dark modules as one path, for emails, files and\nanything that isn't React.",
+          "examples": [
+            "writeQrCodeSvg(\"https://example.com/pay/123\", { label: \"Pay With Your Phone\", size: 160 });"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "QrCodeSvgOptions",
+          "kind": "interface",
+          "import": "@sharadox/qr-code-web-library/qr-code-svg/type",
+          "signatures": ["interface QrCodeSvgOptions extends QrCodeMatrixOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "summary": "What it is, for screen readers (\"Pay With Your Phone\").",
+              "default": ""
+            },
+            {
+              "name": "border",
+              "type": "number",
+              "optional": true,
+              "summary": "The quiet border, in modules; 4 by default.",
+              "default": ""
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "summary": "Width and height in pixels; without, it scales to its container.",
+              "default": ""
+            },
+            {
+              "name": "dark",
+              "type": "string",
+              "optional": true,
+              "summary": "The dark modules' color; `#000000` by default.",
+              "default": ""
+            },
+            {
+              "name": "light",
+              "type": "string",
+              "optional": true,
+              "summary": "The background's color; `#ffffff` by default. Keep it lighter than `dark`: phones read dark on light.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}

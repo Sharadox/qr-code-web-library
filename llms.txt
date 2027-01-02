@@ -1,19 +1,84 @@
 # @sharadox/qr-code-web-library
 
-> QR codes for web applications: drawn as SVG (React component, SVG text, a path for other drawings such as PDFs), and read with the phone camera (BarcodeDetector, jsQR fallback), with a typed code when the camera is refused.
+> QR codes for web applications: drawn as SVG, and read with the phone camera, with a typed code when the camera is refused.
 
-This file describes the repository itself, for language models and agents.
+Full documentation: https://sharadox.com/en/documentation/qr-code-web-library
 
-- Repository: https://github.com/Sharadox/qr-code-web-library (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
-- Agents: AGENTS.md (purpose, layout, commands, rules, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
-- Commands: pnpm install, pnpm test:unit, pnpm build, pnpm lint, pnpm type-check, pnpm verify
-- License: Sharadox Open Source License (Licença de Código Aberto Sharadox) 0.3.0; LICENSE.md links the binding Portuguese text (source/license/portuguese.md) and the English translation (source/license/english.md)
+QR codes for web applications, both ways:
 
-## API (import @sharadox/qr-code-web-library/<path>; types in <path>/type)
+- **Drawing:** `createQrCodeMatrix(text)` encodes, `drawQrCodePath(matrix)` draws the dark modules as one SVG path inside the quiet border, `<QrCode>` shows it in React, and `writeQrCodeSvg(text)` writes a standalone SVG for emails and files. Dark on a light square in every style, so phones always read it.
+- **Reading:** `<QrCodeScanner>` reads a code with the phone's back camera (the browser's `BarcodeDetector` where it knows QR codes, `jsQR` elsewhere), asks for the camera only when the person presses Start (or starts by itself when it is already allowed), says so when the camera is refused or missing, and always offers typing the code instead.
 
-- qr-code-matrix: createQrCodeMatrix(text, { errorCorrection?: "L"|"M"|"Q"|"H" = "M" }) → { size, modules: boolean[] row by row }
-- qr-code-path: drawQrCodePath(matrix, border = 4) → { size, path } (SVG path d of unit squares; use in <svg viewBox="0 0 size size"> or react-pdf <Path>)
-- qr-code-svg: writeQrCodeSvg(text, { label?, border?, size?, dark? = "#000000", light? = "#ffffff", errorCorrection? }) → "<svg …>"
-- qr-code: <QrCode value label errorCorrection? className? /> (role img, aria-label = label, max 220px)
-- qr-code-reader: createQrCodeReader() → { method: "barcode-detector" | "js-qr", read(video): Promise<string | undefined> }
-- qr-code-scanner: <QrCodeScanner words={{ start, stop, camera, aim, refused, unavailable, type, code, open }} onRead={(text) => …} /> ("use client"; auto-starts only when the camera permission is already granted; refused/unavailable show the typed code; stops the camera on read, Stop and unmount). Peers: react, next (interface-web-library buttons)
+## Examples
+
+```tsx
+import { QrCode } from "@sharadox/qr-code-web-library/qr-code";
+import { QrCodeScanner } from "@sharadox/qr-code-web-library/qr-code-scanner";
+
+<QrCode value="https://example.com/s/F-03" label="QR Code" />;
+
+<QrCodeScanner
+  words={{
+    start: "Start Camera",
+    stop: "Stop Camera",
+    camera: "Camera",
+    aim: "Point the camera at the QR code.",
+    refused: "The camera isn't allowed: allow it in the browser's settings, or type the code.",
+    unavailable: "There's no camera here: type the code.",
+    type: "Type the Code",
+    code: "Code",
+    open: "Open",
+  }}
+  onRead={(text) => router.push(`/scan/${encodeURIComponent(text)}`)}
+/>;
+```
+
+```ts
+import { writeQrCodeSvg } from "@sharadox/qr-code-web-library/qr-code-svg";
+
+writeQrCodeSvg("https://example.com/pay/123", { label: "Pay With Your Phone", size: 160 }); // "<svg …>…</svg>"
+```
+
+## Install
+
+```sh
+pnpm add @sharadox/qr-code-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/qr-code-web-library.
+
+### `@sharadox/qr-code-web-library/qr-code`
+
+- `QrCode(properties: QrCodeProperties): Element`: A QR code drawn as one SVG path, dark modules on a light square with its quiet zone, so phones read it in any style; it scales to its container (220 px at most, which a passed `className` may change).
+- `interface QrCodeProperties`
+
+### `@sharadox/qr-code-web-library/qr-code-matrix`
+
+- `createQrCodeMatrix(text: string, properties?: QrCodeMatrixOptions): QrCodeMatrix`: Encodes text as a QR code's square of modules, the smallest version that holds it, for drawing anywhere (SVG, a canvas, a PDF).
+- `type QrCodeErrorCorrection = "L" | "M" | "Q" | "H"`: How much of a code can be damaged and still read: about 7% (`L`), 15% (`M`), 25% (`Q`) or 30% (`H`).
+- `interface QrCodeMatrixOptions`
+- `interface QrCodeMatrix`: A QR code's modules, row by row: `modules[y * size + x]` is true where it is dark.
+
+### `@sharadox/qr-code-web-library/qr-code-path`
+
+- `drawQrCodePath(properties: QrCodeMatrix, border?: number): QrCodeDrawing`: Draws a QR code's dark modules as one SVG path of unit squares, inside a quiet border (4 modules by default, as the standard asks), for an `<svg viewBox="0 0 size size">` or a PDF's `<Path>`.
+- `interface QrCodeDrawing`: A QR code as one SVG path in a square of `size` units, quiet border included.
+
+### `@sharadox/qr-code-web-library/qr-code-reader`
+
+- `createQrCodeReader(): Promise<QrCodeReader>`: A QR code reader for video frames: the browser's own `BarcodeDetector` where it knows QR codes (Chrome on Android, Safari), else `jsQR` on the frame's pixels (Firefox, desktops), so every phone camera works.
+- `interface QrCodeReader`: Reads QR codes from a playing video, one frame at a time.
+
+### `@sharadox/qr-code-web-library/qr-code-scanner`
+
+- `QrCodeScanner(properties: QrCodeScannerProperties): Element`: Reads a QR code with the phone's back camera: it starts by itself when the camera is already allowed, else on a press, so the browser asks at a moment the person expects.
+- `interface QrCodeScannerWords`: Every word the scanner shows, in the page's language.
+- `interface QrCodeScannerProperties`
+- `type QrCodeScannerState = "idle" | "starting" | "scanning" | "refused" | "unavailable"`: Where the scanner is: waiting for a press, starting the camera, looking, or unable to (refused, no camera).
+
+### `@sharadox/qr-code-web-library/qr-code-svg`
+
+- `writeQrCodeSvg(text: string, properties?: QrCodeSvgOptions): string`: A QR code as a standalone SVG document: a light square and the dark modules as one path, for emails, files and anything that isn't React.
+- `interface QrCodeSvgOptions extends QrCodeMatrixOptions`
